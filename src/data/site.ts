@@ -16,6 +16,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/aforamit/',
   x: 'https://x.com/aforamitrai',
   website: 'https://amitrai.fyi', // where this portfolio is meant to live
+  gaId: 'G-YV9HEJLRM6', // Google Analytics 4 measurement ID ('' to turn off)
 };
 
 export const skills = [

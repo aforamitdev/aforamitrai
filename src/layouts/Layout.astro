@@ -24,6 +24,21 @@ const { title = `${site.name} - ${site.role}`, description = site.intro.replace(
     <meta property="og:type" content="website" />
     <meta property="og:url" content={new URL(Astro.url.pathname, site.website)} />
     <link rel="canonical" href={new URL(Astro.url.pathname, site.website)} />
+    {
+      site.gaId && (
+        <>
+          <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`} />
+          <script is:inline define:vars={{ gaId: site.gaId }}>
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function () {
+              dataLayer.push(arguments);
+            };
+            gtag('js', new Date());
+            gtag('config', gaId);
+          </script>
+        </>
+      )
+    }
     <script is:inline>
       const saved = localStorage.getItem('theme');
       if (saved) document.documentElement.dataset.theme = saved;
