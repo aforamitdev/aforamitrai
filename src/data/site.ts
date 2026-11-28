@@ -10,7 +10,7 @@ export const site = {
     "Hey! I'm a full stack engineer with 5+ years of experience building\nscalable products — lately with LLMs and MCP servers in the loop.",
   location: 'Mumbai, India',
   openToWork: true, // shows the "Open to work" pill
-  email: 'hello@example.com', // TODO: replace with the email you want public
+  email: 'hello@amitrai.fyi',
   resumeUrl: '', // e.g. '/resume.pdf' (put the file in /public)
   github: 'https://github.com/aforamitdev',
   linkedin: 'https://www.linkedin.com/in/aforamit/',
