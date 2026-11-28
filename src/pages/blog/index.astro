@@ -1,0 +1,143 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Dock from '../../components/Dock.astro';
+import { site } from '../../data/site';
+import { getPosts, formatDate } from '../../lib/blog';
+
+const posts = await getPosts();
+---
+
+<Layout
+  type="blog"
+  title={`Blog — ${site.name}`}
+  description={`Notes from ${site.name} on building web products, performance, Go, React and working with LLMs and MCP.`}
+>
+  <Header />
+  <main class="col">
+    <section class="intro fade" style="--d: 0.1s">
+      <h1>Writing</h1>
+      <p class="muted">Notes on building web products, performance, and working with LLMs and MCP.</p>
+      <a href="/rss.xml" class="muted rss">RSS feed</a>
+    </section>
+
+    {
+      posts.length ? (
+        <ul class="posts fade" style="--d: 0.2s">
+          {posts.map((post) => (
+            <li>
+              <a href={`/blog/${post.id}`}>
+                <span class="row">
+                  <span class="title">
+                    {post.data.title}
+                    {post.data.draft && <em class="draft">draft</em>}
+                  </span>
+                  <time class="muted" datetime={post.data.pubDate.toISOString()}>
+                    {formatDate(post.data.pubDate)}
+                  </time>
+                </span>
+                <span class="muted desc">{post.data.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="muted empty fade" style="--d: 0.2s">
+          First posts are on the way. Follow along with the <a href="/rss.xml">RSS feed</a>.
+        </p>
+      )
+    }
+
+    <a href="/" class="home">← back home</a>
+  </main>
+  <Dock />
+</Layout>
+
+<style>
+  main {
+    padding: 72px 0 160px;
+  }
+  h1 {
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0;
+  }
+  .intro p {
+    margin: 6px 0 0;
+  }
+  .rss {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--faint);
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .rss:hover {
+    color: var(--text);
+    border-color: var(--text);
+  }
+
+  .posts {
+    list-style: none;
+    padding: 0;
+    margin: 56px 0 0;
+  }
+  .posts li + li {
+    border-top: 1px solid var(--faint);
+  }
+  .posts a {
+    display: block;
+    padding: 16px 0;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .title {
+    transition: color 0.2s;
+  }
+  .posts a:hover .title {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--muted);
+  }
+  time {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .desc {
+    display: block;
+    margin-top: 4px;
+    font-size: 14px;
+  }
+  .draft {
+    font-style: normal;
+    font-size: 11px;
+    margin-left: 8px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    border: 1px dashed var(--muted);
+    color: var(--muted);
+    vertical-align: 2px;
+  }
+  .empty {
+    margin-top: 56px;
+  }
+  .empty a {
+    color: var(--text);
+    border-bottom: 1px solid var(--faint);
+  }
+  .home {
+    display: inline-block;
+    margin-top: 56px;
+    font-family: var(--hand);
+    font-size: 28px;
+    transform: rotate(-3deg);
+  }
+  .home:hover {
+    text-decoration: underline wavy var(--muted) 1px;
+    text-underline-offset: 6px;
+  }
+</style>

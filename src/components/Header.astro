@@ -1,16 +1,21 @@
 ---
 import { site } from '../data/site';
+
+const onBlog = Astro.url.pathname.startsWith('/blog');
 ---
 
 <header class="col fade" id="top">
-  <a href="/" class="logo" aria-label={site.name}>{site.handle}</a>
-  {
-    site.openToWork && (
-      <a href={`mailto:${site.email}`} class="status">
-        <i /> Open to work
-      </a>
-    )
-  }
+  <a href="/" class="logo" aria-label={`${site.name} — home`}>{site.handle}</a>
+  <nav>
+    <a href="/blog" class:list={['link', onBlog && 'on']} aria-current={onBlog ? 'page' : undefined}>Blog</a>
+    {
+      site.openToWork && (
+        <a href={`mailto:${site.email}`} class="status">
+          <i /> Open to work
+        </a>
+      )
+    }
+  </nav>
 </header>
 
 <style>
@@ -30,6 +35,20 @@ import { site } from '../data/site';
   }
   .logo:hover {
     transform: rotate(2deg) scale(1.05);
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .link {
+    font-size: 14px;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .link:hover,
+  .link.on {
+    color: var(--text);
   }
   .status {
     display: inline-flex;

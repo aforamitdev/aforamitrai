@@ -7,4 +7,13 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://amitrai.fyi',
   integrations: [sitemap()],
+  markdown: {
+    // Code blocks in blog posts: both themes are emitted, CSS picks one
+    // based on the site's light/dark mode (see src/styles/prose.css).
+    shikiConfig: {
+      themes: { light: 'github-light', dark: 'vitesse-dark' },
+      defaultColor: false,
+      wrap: false,
+    },
+  },
 });
