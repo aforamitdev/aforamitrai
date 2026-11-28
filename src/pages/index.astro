@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Dock from '../components/Dock.astro';
 import Sparkles from '../components/Sparkles.astro';
+import ProjectDialog from '../components/ProjectDialog.astro';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { site, skills, about, projects, experience, education } from '../data/site';
@@ -39,7 +40,7 @@ const asset = (path?: string) => (path ? assets[`../assets${path}`]?.default : u
             {projects
               .filter((_, i) => i % 2 === c)
               .map((p, j) => (
-          <a href={p.link} target="_blank" rel="noopener" class:list={['card', (j + c) % 2 ? 'tall' : 'wide']}>
+          <a href={`#${p.slug}`} data-open={p.slug} aria-haspopup="dialog" class:list={['card', (j + c) % 2 ? 'tall' : 'wide']}>
             <div
               class="thumb"
               style={p.image ? undefined : `--c1:${p.colors?.[0] ?? '#444'};--c2:${p.colors?.[1] ?? '#222'}`}
@@ -153,6 +154,7 @@ const asset = (path?: string) => (path ? assets[`../assets${path}`]?.default : u
   </footer>
 
   <Dock />
+  <ProjectDialog />
 </Layout>
 
 <style>
