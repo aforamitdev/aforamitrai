@@ -1,0 +1,384 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Dock from '../components/Dock.astro';
+import Sparkles from '../components/Sparkles.astro';
+import { site, skills, about, projects, experience, education } from '../data/site';
+---
+
+<Layout>
+  <Header />
+
+  <main>
+    <section class="col hero fade" style="--d: 0.1s">
+      <h1>{site.heading}</h1>
+      <p class="muted">{site.intro.split('\n').map((line, i) => (i ? [<br />, line] : line))}</p>
+      <ul class="skills">
+        {skills.map((s) => <li>{s}</li>)}
+      </ul>
+    </section>
+
+    <section class="col fade" style="--d: 0.2s">
+      <div class="head">
+        <h2>Things I've built</h2>
+        {site.github && <a href={site.github} target="_blank" rel="noopener" class="muted see">See all</a>}
+      </div>
+    </section>
+
+    <div class="work fade" style="--d: 0.25s">
+      {
+        [0, 1].map((c) => (
+          <div class="work-col">
+            {projects
+              .filter((_, i) => i % 2 === c)
+              .map((p, j) => (
+          <a href={p.link} target="_blank" rel="noopener" class:list={['card', (j + c) % 2 ? 'tall' : 'wide']}>
+            <div
+              class="thumb"
+              style={p.image ? undefined : `--c1:${p.colors?.[0] ?? '#444'};--c2:${p.colors?.[1] ?? '#222'}`}
+            >
+              {p.image ? <img src={p.image} alt={p.title} loading="lazy" class:list={[!p.image.endsWith('.svg') && 'shot']} /> : <span class="ph">{p.title}</span>}
+            </div>
+            <div class="meta">
+              <span>{p.title}</span>
+              <span class="muted">{p.year}</span>
+            </div>
+            <p class="muted desc">{p.description}</p>
+          </a>
+              ))}
+          </div>
+        ))
+      }
+    </div>
+
+    <section class="col fade" style="--d: 0.3s">
+      <div class="head">
+        <h2>Experience</h2>
+      </div>
+      <ul class="jobs">
+        {
+          experience.map((job, i) => {
+            const row = (
+              <>
+                <span class="logo">{job.logo ? <img src={job.logo} alt="" /> : job.company.charAt(0)}</span>
+                <span class="who">
+                  <span>{job.company}</span>
+                  <span class="muted">{job.title}</span>
+                </span>
+                <span class="muted when">{job.period}</span>
+              </>
+            );
+            return (
+              <li>
+                {job.summary.length ? (
+                  <details open={i === 0}>
+                    <summary>{row}</summary>
+                    <div class="body muted">
+                      {job.summary.map((s) => (
+                        <p>{s}</p>
+                      ))}
+                    </div>
+                  </details>
+                ) : (
+                  <div class="summary plain">{row}</div>
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    <section class="col fade" style="--d: 0.32s">
+      <div class="head">
+        <h2>About</h2>
+      </div>
+      {about.map((p) => <p class="muted para">{p}</p>)}
+    </section>
+
+    <section class="col fade" style="--d: 0.34s">
+      <div class="head">
+        <h2>Education</h2>
+      </div>
+      <ul class="jobs">
+        {
+          education.map((e) => (
+            <li>
+              <div class="summary plain">
+                <span class="logo">{e.school.charAt(0)}</span>
+                <span class="who">
+                  <span>{e.school}</span>
+                  <span class="muted">{e.degree}</span>
+                </span>
+                <span class="muted when">{e.period}</span>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="col contact fade" style="--d: 0.35s">
+      <h2>What should we build next?</h2>
+      <p class="muted">Have an idea or a role in mind? I'd love to hear about it.</p>
+      <a href={`mailto:${site.email}`} class="hello">say hello!</a>
+    </section>
+  </main>
+
+  <footer>
+    <Sparkles />
+    <p class="copy muted">© {new Date().getFullYear()} {site.name}</p>
+  </footer>
+
+  <Dock />
+</Layout>
+
+<style>
+  main {
+    padding-top: 72px;
+  }
+  h1,
+  h2 {
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0;
+  }
+  .hero p {
+    margin: 6px 0 0;
+  }
+  .skills {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .skills li {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--faint);
+    color: var(--muted);
+  }
+
+  .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 80px 0 20px;
+  }
+  .see {
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+  .see:hover {
+    color: var(--text);
+  }
+
+  /* ----- work grid: a touch wider than the text column ----- */
+  .work {
+    width: min(720px, 100% - 40px);
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .work-col {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .card {
+    display: block;
+  }
+  .thumb {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    background:
+      radial-gradient(circle at 25% 20%, var(--c1), transparent 60%),
+      radial-gradient(circle at 80% 90%, var(--c2), transparent 55%),
+      #141414;
+    border: 1px solid var(--faint);
+    aspect-ratio: 4 / 3;
+  }
+  .tall .thumb {
+    aspect-ratio: 4 / 5;
+  }
+  .thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s var(--ease);
+  }
+  .ph {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 18px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-shadow: 0 1px 12px #0006;
+    transition: transform 0.5s var(--ease);
+  }
+  .card:hover img {
+    transform: scale(1.04);
+  }
+  .card:hover .ph {
+    transform: translateY(-4px);
+  }
+  .card .thumb {
+    transition: border-color 0.3s, transform 0.5s var(--ease);
+  }
+  .card:hover .thumb {
+    border-color: var(--muted);
+    transform: translateY(-3px);
+  }
+  .meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  .desc {
+    margin: 2px 0 0;
+    font-size: 13px;
+  }
+
+  /* ----- experience ----- */
+  .jobs {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .para {
+    margin: 0 0 12px;
+  }
+  .plain {
+    cursor: default;
+  }
+  summary,
+  .summary {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 0;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: var(--pill);
+    border: 1px solid var(--faint);
+    font-weight: 600;
+    font-size: 14px;
+    overflow: hidden;
+  }
+  .logo:has(img) {
+    background: #fff;
+  }
+  .logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 3px;
+  }
+  .thumb img.shot {
+    object-position: top left;
+  }
+  .who {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+  }
+  .who .muted {
+    font-size: 13px;
+  }
+  .when {
+    font-size: 13px;
+  }
+  summary:hover .who > span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--muted);
+  }
+  .body {
+    padding: 0 0 14px 44px;
+    font-size: 14px;
+  }
+  .body p {
+    margin: 0 0 8px;
+  }
+  details[open] .body {
+    animation: fade 0.4s var(--ease);
+  }
+
+  /* ----- contact ----- */
+  .contact {
+    margin-top: 96px;
+  }
+  .contact p {
+    margin: 4px 0 0;
+  }
+  .hello {
+    display: inline-block;
+    margin-top: 18px;
+    font-family: var(--hand);
+    font-size: 34px;
+    transform: rotate(-3deg);
+    clip-path: inset(0 100% 0 0);
+    animation: write 1.6s 0.8s steps(24) forwards;
+  }
+  .hello:hover {
+    text-decoration: underline wavy var(--muted) 1px;
+    text-underline-offset: 6px;
+  }
+  @keyframes write {
+    to {
+      clip-path: inset(0 -10% 0 0);
+    }
+  }
+
+  footer {
+    margin-top: 40px;
+    position: relative;
+  }
+  .copy {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 88px;
+    text-align: center;
+    font-size: 12px;
+    margin: 0;
+  }
+
+  @media (max-width: 560px) {
+    .work {
+      grid-template-columns: 1fr;
+    }
+    .tall .thumb {
+      aspect-ratio: 4 / 3;
+    }
+    .when {
+      font-size: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hello {
+      clip-path: none;
+    }
+  }
+</style>

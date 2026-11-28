@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <radialGradient id="bgm" cx="15%" cy="10%" r="100%">
+      <stop offset="0" stop-color="#6ee7b7"/>
+      <stop offset="0.45" stop-color="#1f7a64"/>
+      <stop offset="1" stop-color="#0b2620"/>
+    </radialGradient>
+    <filter id="shm" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="26" stdDeviation="26" flood-color="#021410" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+  <rect width="800" height="800" fill="url(#bgm)"/>
+
+  <g filter="url(#shm)">
+    <rect x="96" y="120" width="608" height="560" rx="18" fill="#141414"/>
+  </g>
+  <rect x="96" y="120" width="608" height="44" rx="18" fill="#1c1c1c"/>
+  <rect x="96" y="146" width="608" height="18" fill="#1c1c1c"/>
+  <circle cx="122" cy="142" r="6" fill="#ff5f57"/>
+  <circle cx="142" cy="142" r="6" fill="#febc2e"/>
+  <circle cx="162" cy="142" r="6" fill="#28c840"/>
+  <text x="400" y="147" font-size="12" fill="#8b8b93" text-anchor="middle">Claude · rai-computer MCP</text>
+
+  <!-- user message -->
+  <rect x="268" y="190" width="408" height="68" rx="16" fill="#2a2a2e"/>
+  <text x="288" y="218" font-size="14" fill="#e4e4e7">Add the new RTX 5080 creator build to the</text>
+  <text x="288" y="240" font-size="14" fill="#e4e4e7">marketplace and post it on Instagram.</text>
+
+  <!-- tool calls -->
+  <g font-family="'SF Mono', Menlo, Consolas, monospace" font-size="13">
+    <g transform="translate(124 290)">
+      <rect width="400" height="40" rx="10" fill="#1b2a25" stroke="#24493d"/>
+      <circle cx="22" cy="20" r="9" fill="#10b981"/><path d="M17.5 20.5l3 3 6-6.5" stroke="#0b2620" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="42" y="25" fill="#a7f3d0">catalog_create_product</text>
+      <text x="384" y="25" fill="#5f8f80" text-anchor="end">0.4s</text>
+    </g>
+    <g transform="translate(124 340)">
+      <rect width="400" height="40" rx="10" fill="#1b2a25" stroke="#24493d"/>
+      <circle cx="22" cy="20" r="9" fill="#10b981"/><path d="M17.5 20.5l3 3 6-6.5" stroke="#0b2620" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="42" y="25" fill="#a7f3d0">catalog_set_product_spec</text>
+      <text x="384" y="25" fill="#5f8f80" text-anchor="end">0.3s</text>
+    </g>
+    <g transform="translate(124 390)">
+      <rect width="400" height="40" rx="10" fill="#1b2a25" stroke="#24493d"/>
+      <circle cx="22" cy="20" r="9" fill="#10b981"/><path d="M17.5 20.5l3 3 6-6.5" stroke="#0b2620" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="42" y="25" fill="#a7f3d0">marketplace_create_listing</text>
+      <text x="384" y="25" fill="#5f8f80" text-anchor="end">0.5s</text>
+    </g>
+    <g transform="translate(124 440)">
+      <rect width="400" height="40" rx="10" fill="#1b2a25" stroke="#24493d"/>
+      <circle cx="22" cy="20" r="9" fill="#10b981"/><path d="M17.5 20.5l3 3 6-6.5" stroke="#0b2620" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="42" y="25" fill="#a7f3d0">instagram_publish_post</text>
+      <text x="384" y="25" fill="#5f8f80" text-anchor="end">1.2s</text>
+    </g>
+  </g>
+
+  <!-- assistant reply -->
+  <circle cx="136" cy="526" r="14" fill="#d97757"/>
+  <path d="M136 517v18M127 526h18M129.6 519.6l12.8 12.8M142.4 519.6l-12.8 12.8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="162" y="531" font-size="14" fill="#e4e4e7">Done. "Edge · Creator Pro 5080" is live in the</text>
+  <text x="162" y="553" font-size="14" fill="#e4e4e7">marketplace, and the post is up on Instagram.</text>
+
+  <!-- input -->
+  <rect x="124" y="604" width="552" height="48" rx="14" fill="#1f1f22" stroke="#2e2e33"/>
+  <text x="146" y="633" font-size="14" fill="#6b6b73">Reply…</text>
+  <rect x="632" y="614" width="30" height="28" rx="8" fill="#e4e4e7"/>
+  <path d="M647 634v-12M641 627l6-6 6 6" stroke="#141414" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

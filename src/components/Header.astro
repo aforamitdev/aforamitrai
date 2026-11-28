@@ -1,0 +1,62 @@
+---
+import { site } from '../data/site';
+---
+
+<header class="col fade" id="top">
+  <a href="/" class="logo" aria-label={site.name}>{site.handle}</a>
+  {
+    site.openToWork && (
+      <a href={`mailto:${site.email}`} class="status">
+        <i /> Open to work
+      </a>
+    )
+  }
+</header>
+
+<style>
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 48px;
+  }
+  .logo {
+    font-family: var(--hand);
+    font-size: 38px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    transform: rotate(-4deg);
+    transition: transform 0.3s var(--ease);
+  }
+  .logo:hover {
+    transform: rotate(2deg) scale(1.05);
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--pill);
+    border: 1px solid var(--faint);
+    transition: border-color 0.2s;
+  }
+  .status:hover {
+    border-color: var(--muted);
+  }
+  .status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 0 #22c55e80;
+    animation: ping 2s infinite;
+  }
+  @keyframes ping {
+    70%,
+    100% {
+      box-shadow: 0 0 0 6px #22c55e00;
+    }
+  }
+</style>

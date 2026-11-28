@@ -1,0 +1,13 @@
+{
+  // Static site on Cloudflare Workers. Deploy with: npm run deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "amitrai",
+  "compatibility_date": "2026-11-27",
+  "routes": [{ "pattern": "amitrai.fyi", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

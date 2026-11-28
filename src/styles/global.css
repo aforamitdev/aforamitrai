@@ -1,0 +1,87 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource/caveat/500.css';
+
+:root {
+  --bg: #0a0a0a;
+  --card: #161616;
+  --text: #e4e4e7;
+  --muted: #8b8b93;
+  --faint: #26262a;
+  --pill: #1c1c1f;
+
+  --sans: 'Inter Variable', Inter, system-ui, sans-serif;
+  --hand: 'Caveat', 'Bradley Hand', cursive;
+  --col: 560px;
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: #fafafa;
+  --card: #ffffff;
+  --text: #18181b;
+  --muted: #71717a;
+  --faint: #e4e4e7;
+  --pill: #f0f0f2;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.3s, color 0.3s;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.col {
+  width: min(var(--col), 100% - 40px);
+  margin-inline: auto;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* fade-up on load, staggered via --d */
+.fade {
+  animation: fade 0.8s var(--ease) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
