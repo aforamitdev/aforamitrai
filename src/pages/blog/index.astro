@@ -26,7 +26,7 @@ const posts = await getPosts();
         <ul class="posts fade" style="--d: 0.2s">
           {posts.map((post) => (
             <li>
-              <a href={`/blog/${post.id}`}>
+              <a href={`/blog/${post.id}/`}>
                 <span class="row">
                   <span class="title">
                     {post.data.title}

@@ -36,7 +36,7 @@ const { title, description, pubDate, updatedDate, tags, draft } = post.data;
 >
   <Header />
   <main class="col">
-    <a href="/blog" class="back muted">← All posts</a>
+    <a href="/blog/" class="back muted">← All posts</a>
 
     <article>
       <header class="fade" style="--d: 0.05s">
@@ -106,7 +106,7 @@ const { title, description, pubDate, updatedDate, tags, draft } = post.data;
         (newer || older) && (
           <nav class="pager" aria-label="More posts">
             {older ? (
-              <a href={`/blog/${older.id}`} class="prev">
+              <a href={`/blog/${older.id}/`} class="prev">
                 <span class="muted">Older post</span>
                 <span>{older.data.title}</span>
               </a>
@@ -114,7 +114,7 @@ const { title, description, pubDate, updatedDate, tags, draft } = post.data;
               <span />
             )}
             {newer && (
-              <a href={`/blog/${newer.id}`} class="next">
+              <a href={`/blog/${newer.id}/`} class="next">
                 <span class="muted">Newer post</span>
                 <span>{newer.data.title}</span>
               </a>

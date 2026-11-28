@@ -57,7 +57,7 @@ const pageNode = () => {
       author: { '@id': person['@id'] },
       publisher: { '@id': person['@id'] },
       mainEntityOfPage: canonical,
-      isPartOf: { '@id': `${site.website}/blog#page` },
+      isPartOf: { '@id': `${site.website}/blog/#page` },
     };
   if (type === 'blog') return { ...base, '@type': 'Blog', author: { '@id': person['@id'] } };
   return { ...base, '@type': 'ProfilePage', mainEntity: { '@id': person['@id'] } };

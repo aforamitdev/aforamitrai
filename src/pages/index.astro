@@ -81,12 +81,12 @@ const latestPosts = (await getPosts()).slice(0, 3);
         <section class="col fade" style="--d: 0.28s">
           <div class="head">
             <h2>Writing</h2>
-            <a href="/blog" class="muted see">All posts</a>
+            <a href="/blog/" class="muted see">All posts</a>
           </div>
           <ul class="posts">
             {latestPosts.map((post) => (
               <li>
-                <a href={`/blog/${post.id}`}>
+                <a href={`/blog/${post.id}/`}>
                   <span>{post.data.title}</span>
                   <time class="muted" datetime={post.data.pubDate.toISOString()}>
                     {formatDate(post.data.pubDate)}
