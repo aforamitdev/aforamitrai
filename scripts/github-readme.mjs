@@ -55,7 +55,7 @@ const wrap = (text, maxChars) => {
 };
 
 const imageData = (path) => {
-  const file = join(root, 'public', path);
+  const file = [join(root, 'src/assets', path), join(root, 'public', path)].find(existsSync);
   const ext = extname(file).toLowerCase();
   if (ext === '.svg') return `data:image/svg+xml;base64,${b64(file)}`;
   if (ext === '.png' && /projects/.test(path)) {

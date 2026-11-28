@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import { site } from '../data/site';
+---
+
+<Layout title={`Page not found — ${site.name}`} description="This page doesn't exist." noindex>
+  <Header />
+  <main class="col">
+    <h1>Page not found</h1>
+    <p class="muted">There's nothing here. The page may have moved, or the link is mistyped.</p>
+    <a href="/" class="home">← back home</a>
+  </main>
+</Layout>
+
+<style>
+  main {
+    padding-top: 96px;
+  }
+  h1 {
+    font-size: 15px;
+    font-weight: 500;
+    margin: 0;
+  }
+  p {
+    margin: 6px 0 0;
+  }
+  .home {
+    display: inline-block;
+    margin-top: 24px;
+    font-family: var(--hand);
+    font-size: 30px;
+    transform: rotate(-3deg);
+  }
+  .home:hover {
+    text-decoration: underline wavy var(--muted) 1px;
+    text-underline-offset: 6px;
+  }
+</style>

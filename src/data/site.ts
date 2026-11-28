@@ -17,6 +17,11 @@ export const site = {
   x: 'https://x.com/aforamitrai',
   website: 'https://amitrai.fyi', // where this portfolio is meant to live
   gaId: 'G-YV9HEJLRM6', // Google Analytics 4 measurement ID ('' to turn off)
+  // Search & social previews
+  seoTitle: 'AmitKumar Rai — Full Stack Engineer in Mumbai (React, Go, AI)',
+  seoDescription:
+    'Full stack engineer in Mumbai with 5+ years building scalable products in React, TypeScript, Node.js and Go — now shipping LLM workflows and MCP servers.',
+  xHandle: '@aforamitrai',
 };
 
 export const skills = [

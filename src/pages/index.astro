@@ -3,7 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Dock from '../components/Dock.astro';
 import Sparkles from '../components/Sparkles.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import { site, skills, about, projects, experience, education } from '../data/site';
+
+// Images live in src/assets so Astro can resize them and serve WebP.
+// Data paths like '/projects/x.png' map to src/assets/projects/x.png.
+const assets = import.meta.glob<{ default: ImageMetadata }>('../assets/**/*.{png,jpg,jpeg,webp,svg}', { eager: true });
+const asset = (path?: string) => (path ? assets[`../assets${path}`]?.default : undefined);
 ---
 
 <Layout>
@@ -11,7 +18,7 @@ import { site, skills, about, projects, experience, education } from '../data/si
 
   <main>
     <section class="col hero fade" style="--d: 0.1s">
-      <h1>{site.heading}</h1>
+      <h1><span class="sr-only">{site.name}, {site.role} in {site.location} — </span>{site.heading}</h1>
       <p class="muted">{site.intro.split('\n').map((line, i) => (i ? [<br />, line] : line))}</p>
       <ul class="skills">
         {skills.map((s) => <li>{s}</li>)}
@@ -37,7 +44,22 @@ import { site, skills, about, projects, experience, education } from '../data/si
               class="thumb"
               style={p.image ? undefined : `--c1:${p.colors?.[0] ?? '#444'};--c2:${p.colors?.[1] ?? '#222'}`}
             >
-              {p.image ? <img src={p.image} alt={p.title} loading="lazy" class:list={[!p.image.endsWith('.svg') && 'shot']} /> : <span class="ph">{p.title}</span>}
+              {asset(p.image) ? (
+                p.image!.endsWith('.svg') ? (
+                  <Image src={asset(p.image)!} alt={`${p.title}: ${p.description}`} loading="lazy" />
+                ) : (
+                  <Image
+                    src={asset(p.image)!}
+                    alt={`Screenshot of ${p.title}: ${p.description}`}
+                    widths={[400, 720, 1080]}
+                    sizes="(max-width: 560px) calc(100vw - 40px), 353px"
+                    loading={projects.indexOf(p) === 0 ? 'eager' : 'lazy'}
+                    class="shot"
+                  />
+                )
+              ) : (
+                <span class="ph">{p.title}</span>
+              )}
             </div>
             <div class="meta">
               <span>{p.title}</span>
@@ -60,7 +82,7 @@ import { site, skills, about, projects, experience, education } from '../data/si
           experience.map((job, i) => {
             const row = (
               <>
-                <span class="logo">{job.logo ? <img src={job.logo} alt="" /> : job.company.charAt(0)}</span>
+                <span class="logo">{asset(job.logo) ? <Image src={asset(job.logo)!} alt={`${job.company} logo`} width={64} height={64} /> : job.company.charAt(0)}</span>
                 <span class="who">
                   <span>{job.company}</span>
                   <span class="muted">{job.title}</span>
