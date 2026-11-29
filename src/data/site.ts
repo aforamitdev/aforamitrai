@@ -11,7 +11,7 @@ export const site = {
   location: 'Mumbai, India',
   openToWork: true, // shows the "Open to work" pill
   email: 'hello@amitrai.fyi',
-  resumeUrl: '', // e.g. '/resume.pdf' (put the file in /public)
+  resumeUrl: '/resume.pdf', // file lives in /public
   github: 'https://github.com/aforamitdev',
   linkedin: 'https://www.linkedin.com/in/aforamit/',
   x: 'https://x.com/aforamitrai',
