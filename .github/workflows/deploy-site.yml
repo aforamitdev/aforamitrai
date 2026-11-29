@@ -1,0 +1,39 @@
+# Builds the Astro portfolio and deploys it to Cloudflare Workers (amitrai.fyi).
+# Runs on pushes to the astro branch that change the site, or by hand from the Actions tab.
+name: Deploy site
+
+on:
+  push:
+    branches: [astro]
+    paths-ignore:
+      - 'blog/**'
+      - '.github/workflows/deploy-blog.yml'
+      - 'README.md'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to Cloudflare
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

@@ -1,0 +1,53 @@
+# Builds the Hugo blog and deploys it to Cloudflare Workers (blogs.amitrai.fyi).
+# Runs on pushes to the astro branch that change blog/, or by hand from the Actions tab.
+name: Deploy blog
+
+on:
+  push:
+    branches: [astro]
+    paths:
+      - 'blog/**'
+      - '.github/workflows/deploy-blog.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-blog
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.170.1 # keep in step with `hugo version` locally
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history, so posts can use git dates later
+
+      - name: Install Hugo
+        run: |
+          curl -fsSL -o hugo.tar.gz "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          tar -xzf hugo.tar.gz hugo
+          sudo mv hugo /usr/local/bin/hugo
+          rm hugo.tar.gz
+          hugo version
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci # for wrangler
+
+      - name: Build
+        run: npm run blog:build
+        env:
+          HUGO_ENVIRONMENT: production
+
+      - name: Deploy to Cloudflare
+        run: npx wrangler deploy -c blog/wrangler.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
