@@ -16,6 +16,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/aforamit/',
   x: 'https://x.com/aforamitrai',
   website: 'https://amitrai.fyi', // where this portfolio is meant to live
+  blog: 'https://blogs.amitrai.fyi/', // Hugo blog, source in /blog
   gaId: 'G-YV9HEJLRM6', // Google Analytics 4 measurement ID ('' to turn off)
   // Search & social previews
   seoTitle: 'AmitKumar Rai — Full Stack Engineer in Mumbai (React, Go, AI)',
@@ -54,8 +55,11 @@ export type Project = {
   year: string;
   role?: string;
   stack?: string[];
-  /** Image in src/assets, e.g. '/projects/one.png'. Without one, a gradient card is shown. */
+  /** Cover image in src/assets, e.g. '/projects/one.png'. Without one, a gradient card is shown.
+   *  .png covers are treated as screenshots (cropped from the top); photos (.jpg/.webp) are centred. */
   image?: string;
+  /** More images shown under the cover in the detail view, in order. */
+  gallery?: { src: string; caption?: string }[];
   /** Gradient colours for the placeholder card. */
   colors?: [string, string];
   link?: string;
@@ -75,6 +79,13 @@ export const projects: Project[] = [
     role: 'Software Engineer',
     stack: ['React', 'TypeScript', 'Jotai', 'React Query', '.NET Core', 'Docker', 'MS SQL', 'GitLab CI'],
     image: '/projects/katanapim.png',
+    gallery: [
+      { src: '/projects/katanapim-features.png', caption: 'Feature overview: collect, enrich and publish product data.' },
+      { src: '/projects/katanapim-integrations.png', caption: 'Integrations with e-commerce platforms, marketplaces and ERPs.' },
+      { src: '/projects/katanapim-wholesalers.png', caption: 'Built for brands, wholesalers and retailers.' },
+      { src: '/projects/katanapim-agentic-commerce.png', caption: 'Product data ready for AI-driven, agentic commerce.' },
+      { src: '/projects/katanapim-customer-stories.png', caption: 'Customer stories from teams running on KatanaPIM.' },
+    ],
     colors: ['#f97316', '#db2777'],
     link: 'https://katanapim.com',
   },
@@ -103,22 +114,12 @@ export const projects: Project[] = [
     year: '2020 – 2023',
     role: 'Web Developer',
     stack: ['Vue', 'React', 'PWA', 'Socket.io', 'Google Maps', 'GitLab CI/CD', 'AWS CloudFront'],
-    image: '/projects/rental-network.svg',
-    colors: ['#6366f1', '#06b6d4'],
-  },
-  {
-    slug: 'workstation-cost-estimator',
-    title: 'Workstation cost estimator',
-    description: 'Four questions in, a price range for every part out — with the reasoning shown.',
-    details: [
-      'A guided estimator on raicomputer.com. Customers answer four questions (who the machine is for, what they will do on it, the performance level, and seats and extras) and get a price range for every part, with the reason behind each one.',
-      'It is a rough estimate rather than a quote, and when the customer is ready it turns into a quotation request. Its levels, parts and price ranges can be managed through the Rai Computer MCP server.',
+    image: '/projects/powerkick-powerbank.webp',
+    gallery: [
+      { src: '/projects/powerkick-station.webp', caption: 'A POWER KICK rental station with its power banks.' },
+      { src: '/projects/rental-network.svg', caption: 'The station finder: live status, distance and QR check-in.' },
     ],
-    year: 'Recent',
-    role: 'Builder',
-    image: '/projects/raicomputer-estimate.png',
-    colors: ['#1f7a64', '#84cc16'],
-    link: 'https://raicomputer.com/estimate',
+    colors: ['#6366f1', '#06b6d4'],
   },
   {
     slug: 'valores',
@@ -145,6 +146,14 @@ export const projects: Project[] = [
     year: 'Recent',
     role: 'Builder',
     image: '/projects/raicomputer.png',
+    gallery: [
+      { src: '/projects/raicomputer-admin-catalog.webp', caption: 'Admin: the product catalog, with publish status, HSN codes and missing-spec checks.' },
+      { src: '/projects/raicomputer-admin-orders.webp', caption: 'Admin: orders from the marketplace, customer portal and staff, with payment status.' },
+      { src: '/projects/raicomputer-admin-estimator.webp', caption: 'Admin: cost estimator price ranges per part and level, edited as a draft before going live.' },
+      { src: '/projects/raicomputer-marketplace.png', caption: 'The hardware marketplace, with every spec explained.' },
+      { src: '/projects/raicomputer-solutions.png', caption: 'Solutions for schools, businesses, healthcare and hospitality.' },
+      { src: '/projects/raicomputer-estimate.png', caption: 'The workstation cost estimator.' },
+    ],
     colors: ['#1f7a64', '#0b2620'],
     link: 'https://raicomputer.com',
   },
@@ -182,6 +191,7 @@ export const experience: Job[] = [
     company: 'POWER KICK',
     title: 'Web Developer',
     period: 'Feb 2020 – Feb 2023',
+    logo: '/logos/powerkick.png',
     summary: [
       'Built an installable Vue PWA with multiple payment gateways, plus apps for tracking delivery agents and power-station cycles with location-based QR verification.',
       'Shipped a React PWA on Google Maps with live station status over Socket.io, automated deploys with GitLab CI/CD, and sped up delivery with AWS CloudFront.',
