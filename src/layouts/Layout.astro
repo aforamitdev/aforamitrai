@@ -134,7 +134,8 @@ const jsonLd = {
 
     <meta name="generator" content={Astro.generator} />
     {
-      site.gaId && (
+      // Only on the built site, so local dev visits don't show up in Analytics.
+      site.gaId && import.meta.env.PROD && (
         <>
           <link rel="preconnect" href="https://www.googletagmanager.com" />
           <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`} />

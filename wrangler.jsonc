@@ -2,12 +2,19 @@
   // Static site on Cloudflare Workers. Deploy with: npm run deploy
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "amitrai",
+  // Redirects http → https and www → bare host, then serves the files.
+  "main": "./worker/redirect.js",
   "compatibility_date": "2026-11-27",
-  "routes": [{ "pattern": "amitrai.fyi", "custom_domain": true }],
+  "routes": [
+    { "pattern": "amitrai.fyi", "custom_domain": true },
+    { "pattern": "www.amitrai.fyi", "custom_domain": true }
+  ],
   "workers_dev": true,
   "preview_urls": true,
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
   }
 }

@@ -3,3 +3,7 @@
 /blog/ https://blogs.amitrai.fyi/ 301
 /blog/* https://blogs.amitrai.fyi/:splat 301
 /rss.xml https://blogs.amitrai.fyi/index.xml 301
+
+# Pages from the old portfolio (Next.js) that Google still knows about.
+/work /  301
+/work/* /  301
