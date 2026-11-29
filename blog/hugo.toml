@@ -3,11 +3,16 @@
 # Preview: npm run blog:dev           Deploy: npm run blog:deploy
 
 baseURL = 'https://blogs.amitrai.fyi/'
-languageCode = 'en'
+locale = 'en'
 title = 'AmitKumar Rai — Blog'
 enableRobotsTXT = true
+# Posts get an "Updated" date from their last git commit (CI checks out full history).
+enableGitInfo = true
 # No tag/category pages and no /posts/ index: the home page lists every post.
 disableKinds = ['taxonomy', 'term', 'section']
+
+[frontmatter]
+  lastmod = ['lastmod', ':git', 'date']
 
 [permalinks.page]
   posts = '/:slugorcontentbasename/' # file name is the URL: posts/hello.md → /hello/ (override with slug: in front matter)

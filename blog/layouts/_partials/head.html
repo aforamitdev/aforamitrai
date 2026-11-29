@@ -1,5 +1,6 @@
 {{- $title := cond .IsHome site.Title (printf "%s — %s" .Title site.Params.author) -}}
 {{- $desc := cond .IsHome site.Params.description (.Description | default .Summary | plainify) -}}
+{{- $og := partial "og-image.html" . -}}
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{{ $title }}</title>
@@ -14,6 +15,7 @@
 <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -25,7 +27,7 @@
 <meta property="og:url" content="{{ .Permalink }}" />
 <meta property="og:title" content="{{ $title }}" />
 <meta property="og:description" content="{{ $desc }}" />
-<meta property="og:image" content="{{ "og.png" | absURL }}" />
+<meta property="og:image" content="{{ $og }}" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 {{ if .IsPage -}}
@@ -37,7 +39,7 @@
 {{ with site.Params.xHandle }}<meta name="twitter:site" content="{{ . }}" /><meta name="twitter:creator" content="{{ . }}" />{{ end }}
 <meta name="twitter:title" content="{{ $title }}" />
 <meta name="twitter:description" content="{{ $desc }}" />
-<meta name="twitter:image" content="{{ "og.png" | absURL }}" />
+<meta name="twitter:image" content="{{ $og }}" />
 
 {{- $author := dict "@type" "Person" "@id" (printf "%s/#person" site.Params.portfolio) "name" site.Params.author "url" site.Params.portfolio }}
 {{- $ld := dict "@context" "https://schema.org" "@type" "Blog" "name" site.Title "url" site.Home.Permalink "author" $author }}

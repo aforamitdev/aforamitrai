@@ -1,0 +1,13 @@
+{{- /* Word-wraps .text to lines of at most .width characters, joined with newlines. */ -}}
+{{- $lines := slice -}}
+{{- $line := "" -}}
+{{- range split .text " " -}}
+  {{- if and $line (gt (add (len $line) (len .) 1) $.width) -}}
+    {{- $lines = $lines | append $line -}}
+    {{- $line = . -}}
+  {{- else -}}
+    {{- $line = cond (eq $line "") . (printf "%s %s" $line .) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $line }}{{ $lines = $lines | append . }}{{ end -}}
+{{- return (dict "text" (delimit $lines "\n") "count" (len $lines)) -}}
