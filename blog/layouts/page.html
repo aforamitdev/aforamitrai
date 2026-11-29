@@ -1,0 +1,54 @@
+{{ define "main" }}
+<a href="/" class="back muted">← All posts</a>
+
+<article>
+  <header class="post fade" style="--d: 0.05s">
+    <h1>{{ .Title }}</h1>
+    <p class="meta muted">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+      <span>·</span>
+      <span>{{ .ReadingTime }} min read</span>
+      {{ if and .Lastmod (gt .Lastmod.Unix (.Date.AddDate 0 0 1).Unix) }}
+      <span>·</span>
+      <span>Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2 Jan 2006" }}</time></span>
+      {{ end }}
+      {{ if .Draft }}<em class="draft">draft — not published</em>{{ end }}
+    </p>
+    {{ with .Params.tags }}
+    <ul class="tags">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+    {{ end }}
+  </header>
+
+  {{ if ge (len .Fragments.HeadingsMap) 3 }}
+  <nav class="toc fade" style="--d: 0.1s" aria-label="On this page">
+    <p class="muted">On this page</p>
+    {{ .TableOfContents }}
+  </nav>
+  {{ end }}
+
+  <div class="prose fade" style="--d: 0.15s">
+    {{ .Content }}
+  </div>
+</article>
+
+<footer class="end">
+  <p>Thanks for reading.</p>
+  <p class="muted">
+    Questions or thoughts? <a href="mailto:{{ site.Params.email }}?subject={{ .Title | urlquery }}">Email me</a>
+    {{ with site.Params.x }} or find me on <a href="{{ . }}" target="_blank" rel="noopener">X</a>{{ end }}.
+  </p>
+
+  {{ $older := .NextInSection }}
+  {{ $newer := .PrevInSection }}
+  {{ if or $older $newer }}
+  <nav class="pager" aria-label="More posts">
+    {{ with $older }}
+    <a href="{{ .RelPermalink }}" class="prev"><span class="muted">Older post</span><span>{{ .Title }}</span></a>
+    {{ else }}<span></span>{{ end }}
+    {{ with $newer }}
+    <a href="{{ .RelPermalink }}" class="next"><span class="muted">Newer post</span><span>{{ .Title }}</span></a>
+    {{ end }}
+  </nav>
+  {{ end }}
+</footer>
+{{ end }}

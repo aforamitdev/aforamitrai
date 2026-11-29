@@ -1,0 +1,18 @@
+<header class="site col fade">
+  <a href="{{ site.Params.portfolio }}" class="logo" aria-label="{{ site.Params.author }} — portfolio">{{ site.Params.handle }}</a>
+  <nav>
+    <a href="{{ site.Params.portfolio }}" class="link">Portfolio</a>
+    <a href="/" class="link{{ if .IsHome }} on{{ end }}"{{ if .IsHome }} aria-current="page"{{ end }}>Blog</a>
+    <button id="theme-toggle" class="link toggle" aria-label="Toggle light and dark theme" title="Theme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+    </button>
+  </nav>
+</header>
+<script>
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    root.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  });
+</script>

@@ -1,0 +1,5 @@
+# The blog moved to its own site (Hugo, source in /blog).
+/blog https://blogs.amitrai.fyi/ 301
+/blog/ https://blogs.amitrai.fyi/ 301
+/blog/* https://blogs.amitrai.fyi/:splat 301
+/rss.xml https://blogs.amitrai.fyi/index.xml 301

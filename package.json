@@ -10,10 +10,13 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "deploy": "astro build && wrangler deploy"
+    "deploy": "astro build && wrangler deploy",
+    "blog:dev": "hugo server -s blog -D --port 1313",
+    "blog:build": "hugo -s blog --minify --cleanDestinationDir",
+    "blog:deploy": "npm run blog:build && wrangler deploy -c blog/wrangler.jsonc",
+    "blog:new": "hugo new -s blog"
   },
   "dependencies": {
-    "@astrojs/rss": "^4.0.19",
     "@astrojs/sitemap": "^3.7.6",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource/caveat": "^5.3.0",

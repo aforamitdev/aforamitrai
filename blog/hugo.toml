@@ -1,0 +1,34 @@
+# Blog at blogs.amitrai.fyi — Hugo site, deployed as its own Cloudflare Worker.
+# Write:   hugo new posts/my-post.md   (then set draft = false to publish)
+# Preview: npm run blog:dev           Deploy: npm run blog:deploy
+
+baseURL = 'https://blogs.amitrai.fyi/'
+languageCode = 'en'
+title = 'AmitKumar Rai — Blog'
+enableRobotsTXT = true
+# No tag/category pages and no /posts/ index: the home page lists every post.
+disableKinds = ['taxonomy', 'term', 'section']
+
+[permalinks.page]
+  posts = '/:slugorcontentbasename/' # file name is the URL: posts/hello.md → /hello/ (override with slug: in front matter)
+
+[params]
+  author = 'AmitKumar Rai'
+  handle = 'amit'
+  description = 'Notes from AmitKumar Rai on building web products, performance, Go, React and working with LLMs and MCP.'
+  intro = 'Notes on building web products, performance, and working with LLMs and MCP.'
+  portfolio = 'https://amitrai.fyi'
+  email = 'hello@amitrai.fyi'
+  x = 'https://x.com/aforamitrai'
+  xHandle = '@aforamitrai'
+  gaId = 'G-YV9HEJLRM6' # same Google Analytics property as the portfolio ('' to turn off)
+
+[markup.highlight]
+  noClasses = false # colours come from assets/css/syntax.css (dark + light)
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 2
+
+[services.rss]
+  limit = 20

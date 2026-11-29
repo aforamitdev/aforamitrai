@@ -29,3 +29,8 @@ pnpm-debug.log*
 
 # local claude settings
 .claude/settings.local.json
+
+# Hugo blog build output
+blog/public/
+blog/resources/_gen/
+blog/.hugo_build.lock

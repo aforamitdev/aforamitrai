@@ -1,13 +1,11 @@
 ---
 import { site } from '../data/site';
-
-const onBlog = Astro.url.pathname.startsWith('/blog');
 ---
 
 <header class="col fade" id="top">
   <a href="/" class="logo" aria-label={`${site.name} — home`}>{site.handle}</a>
   <nav>
-    <a href="/blog/" class:list={['link', onBlog && 'on']} aria-current={onBlog ? 'page' : undefined}>Blog</a>
+    <a href={site.blog} class="link">Blog</a>
     {
       site.openToWork && (
         <a href={`mailto:${site.email}`} class="status">

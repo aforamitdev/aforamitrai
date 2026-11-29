@@ -7,13 +7,11 @@ import ProjectDialog from '../components/ProjectDialog.astro';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { site, skills, about, projects, experience, education } from '../data/site';
-import { getPosts, formatDate } from '../lib/blog';
 
 // Images live in src/assets so Astro can resize them and serve WebP.
 // Data paths like '/projects/x.png' map to src/assets/projects/x.png.
 const assets = import.meta.glob<{ default: ImageMetadata }>('../assets/**/*.{png,jpg,jpeg,webp,svg}', { eager: true });
 const asset = (path?: string) => (path ? assets[`../assets${path}`]?.default : undefined);
-const latestPosts = (await getPosts()).slice(0, 3);
 ---
 
 <Layout>
@@ -53,11 +51,11 @@ const latestPosts = (await getPosts()).slice(0, 3);
                 ) : (
                   <Image
                     src={asset(p.image)!}
-                    alt={`Screenshot of ${p.title}: ${p.description}`}
+                    alt={`${p.image!.endsWith(".png") ? "Screenshot of " : "Photo for "}${p.title}: ${p.description}`}
                     widths={[400, 720, 1080]}
                     sizes="(max-width: 560px) calc(100vw - 40px), 353px"
                     loading={projects.indexOf(p) === 0 ? 'eager' : 'lazy'}
-                    class="shot"
+                    class:list={[{ shot: p.image!.endsWith('.png') }]}
                   />
                 )
               ) : (
@@ -75,29 +73,6 @@ const latestPosts = (await getPosts()).slice(0, 3);
         ))
       }
     </div>
-
-    {
-      latestPosts.length > 0 && (
-        <section class="col fade" style="--d: 0.28s">
-          <div class="head">
-            <h2>Writing</h2>
-            <a href="/blog/" class="muted see">All posts</a>
-          </div>
-          <ul class="posts">
-            {latestPosts.map((post) => (
-              <li>
-                <a href={`/blog/${post.id}/`}>
-                  <span>{post.data.title}</span>
-                  <time class="muted" datetime={post.data.pubDate.toISOString()}>
-                    {formatDate(post.data.pubDate)}
-                  </time>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
 
     <section class="col fade" style="--d: 0.3s">
       <div class="head">
@@ -296,29 +271,6 @@ const latestPosts = (await getPosts()).slice(0, 3);
   .desc {
     margin: 2px 0 0;
     font-size: 13px;
-  }
-
-  /* ----- writing ----- */
-  .posts {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-  }
-  .posts a {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    padding: 10px 0;
-  }
-  .posts a:hover > span {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-color: var(--muted);
-  }
-  .posts time {
-    font-size: 13px;
-    white-space: nowrap;
   }
 
   /* ----- experience ----- */

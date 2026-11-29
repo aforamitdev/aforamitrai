@@ -1,0 +1,30 @@
+{{ define "main" }}
+<section class="intro fade" style="--d: 0.1s">
+  <h1>Writing</h1>
+  <p class="muted">{{ site.Params.intro }}</p>
+  {{ with .OutputFormats.Get "rss" }}<a href="{{ .RelPermalink }}" class="muted rss">RSS feed</a>{{ end }}
+</section>
+
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ with $posts }}
+<ul class="posts fade" style="--d: 0.2s">
+  {{ range .ByDate.Reverse }}
+  <li>
+    <a href="{{ .RelPermalink }}">
+      <span class="row">
+        <span class="title">{{ .Title }}{{ if .Draft }}<em class="draft">draft</em>{{ end }}</span>
+        <time class="muted" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+      </span>
+      {{ with .Description }}<span class="muted desc">{{ . }}</span>{{ end }}
+    </a>
+  </li>
+  {{ end }}
+</ul>
+{{ else }}
+<p class="muted empty fade" style="--d: 0.2s">
+  First posts are on the way. Follow along with the <a href="/index.xml">RSS feed</a>.
+</p>
+{{ end }}
+
+<a href="{{ site.Params.portfolio }}" class="home">← back to amitrai.fyi</a>
+{{ end }}

@@ -1,0 +1,14 @@
+{
+  // The blog at blogs.amitrai.fyi: a static Hugo build served by its own Worker.
+  // Deploy from the repo root with: npm run blog:deploy
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "amitrai-blog",
+  "compatibility_date": "2026-11-27",
+  "routes": [{ "pattern": "blogs.amitrai.fyi", "custom_domain": true }],
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}

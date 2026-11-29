@@ -1,6 +1,32 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "astro-dev", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "4321"], "port": 4321, "autoPort": false }
+    {
+      "name": "astro-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "--port",
+        "4321"
+      ],
+      "port": 4321,
+      "autoPort": false
+    },
+    {
+      "name": "hugo-blog",
+      "runtimeExecutable": "hugo",
+      "runtimeArgs": [
+        "server",
+        "-s",
+        "blog",
+        "-D",
+        "--port",
+        "1313"
+      ],
+      "port": 1313,
+      "autoPort": false
+    }
   ]
 }

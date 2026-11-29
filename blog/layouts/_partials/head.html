@@ -1,0 +1,67 @@
+{{- $title := cond .IsHome site.Title (printf "%s — %s" .Title site.Params.author) -}}
+{{- $desc := cond .IsHome site.Params.description (.Description | default .Summary | plainify) -}}
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}" />
+<meta name="author" content="{{ site.Params.author }}" />
+<meta name="robots" content="{{ if .Draft }}noindex, follow{{ else }}index, follow, max-image-preview:large{{ end }}" />
+<link rel="canonical" href="{{ .Permalink }}" />
+{{ with site.Home.OutputFormats.Get "rss" -}}
+<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}" />
+{{- end }}
+
+<link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+
+<!-- Open Graph / X -->
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}" />
+<meta property="og:site_name" content="{{ site.Title }}" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:url" content="{{ .Permalink }}" />
+<meta property="og:title" content="{{ $title }}" />
+<meta property="og:description" content="{{ $desc }}" />
+<meta property="og:image" content="{{ "og.png" | absURL }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+{{ if .IsPage -}}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}" />
+{{ if ne .Lastmod .Date }}<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" />{{ end }}
+{{ range .Params.tags }}<meta property="article:tag" content="{{ . }}" />{{ end }}
+{{- end }}
+<meta name="twitter:card" content="summary_large_image" />
+{{ with site.Params.xHandle }}<meta name="twitter:site" content="{{ . }}" /><meta name="twitter:creator" content="{{ . }}" />{{ end }}
+<meta name="twitter:title" content="{{ $title }}" />
+<meta name="twitter:description" content="{{ $desc }}" />
+<meta name="twitter:image" content="{{ "og.png" | absURL }}" />
+
+{{- $author := dict "@type" "Person" "@id" (printf "%s/#person" site.Params.portfolio) "name" site.Params.author "url" site.Params.portfolio }}
+{{- $ld := dict "@context" "https://schema.org" "@type" "Blog" "name" site.Title "url" site.Home.Permalink "author" $author }}
+{{- if .IsPage }}
+  {{- $ld = dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "description" $desc "url" .Permalink "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "author" $author "keywords" (delimit (.Params.tags | default slice) ", ") }}
+{{- end }}
+<script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+
+{{ $css := slice (resources.Get "css/main.css") (resources.Get "css/syntax.css") | resources.Concat "css/site.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
+
+{{ with site.Params.gaId -}}
+{{ if hugo.IsProduction -}}
+<link rel="preconnect" href="https://www.googletagmanager.com" />
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', '{{ . }}');
+</script>
+{{- end }}
+{{- end }}
+<script>
+  const saved = localStorage.getItem('theme');
+  if (saved) document.documentElement.dataset.theme = saved;
+</script>
