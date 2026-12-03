@@ -68,6 +68,25 @@ export type Project = {
 // Real screenshots where a public site exists; illustrations otherwise.
 export const projects: Project[] = [
   {
+    slug: 'webthreads',
+    title: 'WebThreads',
+    description: 'The workspace your AI keeps up to date: notes, tasks, dashboards and a link box, over MCP.',
+    details: [
+      'WebThreads is my own product: a workspace for notes, tasks, dashboards and saved links that your AI keeps up to date. Notes and tasks live in spaces with nested folders, and every space and folder doubles as a task board with its own status columns. Notes are Markdown with images, galleries, slide decks and diagrams; tasks have subtasks and link back to notes.',
+      'It ships an MCP server, so Claude and ChatGPT can read and change the workspace directly: list tasks, search notes, save a link for later or build a dashboard. Results come back as interactive widgets right in the chat, and every change shows up live in the browser. Dashboards are grids of widgets that can pull live data from any JSON endpoint.',
+    ],
+    year: '2026',
+    role: 'Founder · Builder',
+    stack: ['Model Context Protocol', 'MCP Apps', 'Claude', 'ChatGPT'],
+    image: '/projects/webthreads-notes.png',
+    gallery: [
+      { src: '/projects/webthreads-claude.png', caption: 'Asking Claude for my tasks and notes: WebThreads answers with live widgets in the chat.' },
+      { src: '/projects/webthreads-linkbox.png', caption: 'The link box: links saved to read later, in groups, with revisit dates.' },
+    ],
+    colors: ['#16a34a', '#0b2620'],
+    link: 'https://webthreads.app',
+  },
+  {
     slug: 'katanapim',
     title: 'KatanaPIM',
     description: 'Moved a PIM with millions of product records to React, cut builds 65%, added LLM workflows.',
